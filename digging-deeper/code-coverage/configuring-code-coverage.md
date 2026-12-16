@@ -45,7 +45,7 @@ Coverage is **disabled by default**. Configure it with `<bx:param>` tags in your
 | `sonarQube.XMLOutputPath` | `coverageSonarQubeXMLOutputPath` | `--coverage-sonarqube-path` | empty |
 | `cobertura.XMLOutputPath` | `coverageCoberturaXMLOutputPath` | `--coverage-cobertura-path` | empty |
 | `lcov.outputPath` | `coverageLcovOutputPath` | `--coverage-lcov-path` | empty |
-| `coverageTresholds` | none | none | `{ good : 85, bad : 50 }` |
+| `coverageThresholds` | none | none | `{ good : 85, bad : 50 }` |
 | `isBatched` | `isBatched` | none | `false` |
 
 ## coverageEnabled
@@ -122,13 +122,17 @@ TestBox can write the coverage in three formats that CI tools read. Each takes a
 
 See [Code Coverage in CI](../ci/code-coverage-in-ci.md) for how to publish these from a pipeline.
 
-## coverageTresholds
+## coverageThresholds
 
-The percentages that color the browser and reports: at or above `good` is green, below `bad` is red, in between is yellow. The key is spelled `coverageTresholds`, without the second "h". Pass it in the `coverage` options struct.
+The percentages that color and filter the reports: at or above `good` is green, at or below `bad` is red, in between is amber. The ring, bars, chips and level filters in the Code Coverage Browser and the HTML reporters all follow them. Pass it in the `coverage` options struct.
 
 ```java
-coverage : { enabled : true, coverageTresholds : { good : 90, bad : 60 } }
+coverage : { enabled : true, coverageThresholds : { good : 90, bad : 60 } }
 ```
+
+{% hint style="warning" %}
+**Changed in TestBox 7.3:** the option is spelled `coverageThresholds`. The old, misspelled `coverageTresholds` key still works.
+{% endhint %}
 
 ## isBatched
 

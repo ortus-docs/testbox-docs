@@ -35,11 +35,19 @@ There is nothing else to install and no license to buy. BoxLang's profiler count
 ## What You Get
 
 * A coverage percentage in the console, text, mintext, CodexWiki and HTML reports.
-* The **Code Coverage Browser**, a static HTML site that shows every tracked file and which lines ran.
+* The **Code Coverage Browser**, a self-contained HTML site in the same style as the TestBox reporters, with light and dark themes. It groups files by folder with roll-up percentages, filters by name or coverage level, highlights the source with Prism and shows the hit count of every line. Press `N` on a file page to jump to the next missed line.
 * **Cobertura XML**, **LCOV** and **SonarQube** files for CI tools and code quality services.
 
 ![Every line is marked as covered or not covered](../../.gitbook/assets/code-coverage-file.png)
 
-![Browsing a coverage report](../../.gitbook/assets/code-coverage-demo.gif)
+![Browsing a coverage report: filter, fold folders, open a file and jump between missed lines](../../.gitbook/assets/code-coverage-demo.gif)
+
+The HTML reporters show a coverage card above the results, with a link to the browser, the report files and the best and worst covered files.
+
+![The coverage card in the HTML reporter](../../.gitbook/assets/code-coverage-results-card.gif)
+
+The CLI runner prints the total and writes the same reports.
+
+![Running the BoxLang CLI runner with coverage](../../.gitbook/assets/code-coverage-runner.gif)
 
 Ready to try it? Start with [Running Code Coverage](running-code-coverage.md), then see [Code Coverage in CI](../ci/code-coverage-in-ci.md) to publish the reports from your pipeline.

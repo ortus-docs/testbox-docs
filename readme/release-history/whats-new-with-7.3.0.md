@@ -23,6 +23,8 @@ Start BoxLang with `BOXLANG_CODEPROFILERENABLED=true`, enable coverage, and run 
 
 ![The Code Coverage Browser](../../.gitbook/assets/code-coverage-browser.png)
 
+The browser, the coverage card in the HTML reporters and the standalone coverage report share the TestBox reporter look, with folder roll-ups, filters, per-line hit counts, Prism highlighting and a next missed line shortcut. The `coverageThresholds` option sets the good and bad marks that color them.
+
 See [Running Code Coverage](../../digging-deeper/code-coverage/running-code-coverage.md) and [Configuring Code Coverage](../../digging-deeper/code-coverage/configuring-code-coverage.md).
 
 ## Cobertura And LCOV Reports
