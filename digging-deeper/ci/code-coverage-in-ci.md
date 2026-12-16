@@ -67,6 +67,8 @@ Upload the coverage folder with [actions/upload-artifact](https://github.com/act
           output: both
           badge: true
           indicators: true
+          hide_branch_rate: true
+          hide_complexity: true
           thresholds: "50 85"
 
       - name: Add Coverage To The Job Summary
