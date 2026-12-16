@@ -15,9 +15,9 @@ With BDD, there is not a one-to-one correlation between a test and a unit of cod
 
 Code coverage does not replace your tests nor does it change how you write your tests.  It's additional metrics gathered by the testing framework _while your tests are running_ that actually tracks what lines of code were executed and what lines of code didn't get run.  Now you can finally see how much code in your app is "covered" by your tests and what code is currently being untested. &#x20;
 
-TestBox supports code coverage statistics out-of-the box with no changes to your test suite and you can capture the data in a handful of ways, including a Coverage Browser report which visualizes every CF file in your code and shows you what lines executed and what lines didn't.
+TestBox supports code coverage statistics out-of-the box with no changes to your test suite and you can capture the data in a handful of ways, including a Coverage Browser report which visualizes every file in your code and shows you what lines executed and what lines didn't.
 
-![](../../.gitbook/assets/testbox-codecoverage-overview.png)
+![The coverage card at the top of a TestBox report: coverage ring, threshold chips, report paths and your best and worst covered files](../../.gitbook/assets/code-coverage-results-card.png)
 
 ![The Code Coverage Browser lists every tracked file with its coverage](../../.gitbook/assets/code-coverage-browser.png)
 
