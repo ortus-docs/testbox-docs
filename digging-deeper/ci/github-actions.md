@@ -170,6 +170,10 @@ We can also [skip setting the `testbox.runner` property and use the `box testbox
 
 > See [the CommandBox docs for box.json](https://commandbox.ortusbooks.com/package-management/box.json/testbox#testbox.runner) for more details.
 
+## Code Coverage
+
+On BoxLang you can publish a coverage report and a coverage summary from your workflow. See [Code Coverage in CI](code-coverage-in-ci.md).
+
 ## Online Example
 
 [CBORM](https://github.com/coldbox-modules/cborm) is an ORM utility wrapper for ColdBox that takes the pain out of using ORM in CFML. CBORM uses GitHub Actions to test all new commits, to package up new module versions, and even to [format all CFML code for every new PR](https://github.com/coldbox-modules/cborm/blob/development/.github/workflows/pr.yml#L29).

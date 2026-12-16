@@ -2,6 +2,7 @@
 
 * [Introduction](README.md)
   * [Release History](readme/release-history/README.md)
+    * [What's New With 7.3.0](readme/release-history/whats-new-with-7.3.0.md)
     * [What's New With 7.2.0](readme/release-history/whats-new-with-7.2.0.md)
     * [What's New With 7.1.0](readme/release-history/whats-new-with-7.1.0.md)
     * [What's New With 7.0.0](readme/release-history/whats-new-with-7.0.0.md)
@@ -85,6 +86,7 @@
   * [Github Actions](digging-deeper/ci/github-actions.md)
   * [Gitlab](digging-deeper/ci/gitlab.md)
   * [Travis](digging-deeper/ci/travis.md)
+  * [Code Coverage in CI](digging-deeper/ci/code-coverage-in-ci.md)
 
 ## Browser Testing
 

@@ -18,6 +18,8 @@ The **7.1** minor release builds on that foundation with a major expansion of th
 
 The **7.2** minor release brings browser testing to TestBox: BoxLang specs with a `@browser` annotation drive a real browser through the [bx-playwright](https://bxplaywright.boxlang.io) module, with web-first browser matchers and the screenshots, traces and videos of failures attached to the spec. Every suite, on every engine, also gains spec attachments, spec retries and a **Run Failed** option, plus BoxLang runner options to start a web server for the run. The **HTML reporters** get a complete new look, with light and dark themes, keyboard navigation and **Ask AI**, which hands any failure to ChatGPT, Claude or your coding agent in one click. It also adds the **Agent reporter**, a compact JSON reporter built for AI agents and automation that reports the totals plus only the failing specs.
 
+The **7.3** minor release makes **code coverage** a first-class citizen on BoxLang. It is built on BoxLang's own code profiler, so there is nothing extra to install. Coverage now writes **Cobertura** and **LCOV** files next to the SonarQube XML, the BoxLang CLI runner gets `--coverage` flags, a SonarQube generation bug on BoxLang is fixed, and a new [Code Coverage in CI](../../digging-deeper/ci/code-coverage-in-ci.md) guide shows how to publish reports and pull request comments from GitHub Actions.
+
 ## Version 6.x - September 2024
 
 In this release, we have dropped more legacy engines and added full support for not only running TestBox in [BoxLang](https://www.boxlang.io/), but writing every spec in [BoxLang](https://www.boxlang.io/).  We have added tons of bug fixes and major improvements but also a great CLI runner for BoxLang.
@@ -32,7 +34,7 @@ In this release, we have dropped support for legacy CFML engines and introduced 
 
 ## Version 3.x
 
-In this release, we focused on dropping engine supports for legacy CFML engines.  We had a major breakthrough in introducing Code Coverage thanks to the [FusionReactor](https://www.fusion-reactor.com/) folks as well.  This major release also came with a new UI for all reporters and streamlined the result viewports.
+In this release, we focused on dropping engine supports for legacy CFML engines.  We had a major breakthrough in introducing Code Coverage.  This major release also came with a new UI for all reporters and streamlined the result viewports.
 
 ## Version 2.x
 
