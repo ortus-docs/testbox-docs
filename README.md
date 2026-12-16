@@ -200,8 +200,29 @@ Here is a simple listing of features TestBox brings to the table:
 * Test skipping
 * Test labels and tagging
 * Testing debug output stream
-* Code Coverage on BoxLang with the built-in code profiler
+* [Code Coverage](digging-deeper/code-coverage/README.md) on BoxLang with the built-in code profiler: a [coverage browser](digging-deeper/code-coverage/README.md), Cobertura, LCOV and SonarQube [exports](digging-deeper/code-coverage/README.md#export-formats) and [CI reports](digging-deeper/ci/code-coverage-in-ci.md)
 * Much more!
+
+## Code Coverage
+
+See which lines of your code your tests actually run. TestBox reads BoxLang's built-in code profiler, so there is nothing to install and no license to buy.
+
+{% hint style="info" %}
+Code coverage requires BoxLang. On CFML engines the coverage settings are ignored and no report is produced.
+{% endhint %}
+
+```bash
+BOXLANG_CODEPROFILERENABLED=true ./run --coverage
+```
+
+<figure><img src=".gitbook/assets/code-coverage-demo.gif" alt="Browsing a coverage report: filter, fold folders, open a file and jump between missed lines"><figcaption><p>The Code Coverage Browser</p></figcaption></figure>
+
+* A **coverage card** in the HTML reporters and the total in your console output
+* A self-contained **coverage browser** with folder roll-ups, filters, hit counts and a jump to the next missed line
+* **Cobertura**, **LCOV** and **SonarQube** [exports](digging-deeper/code-coverage/README.md#export-formats) for the tools you already use
+* [Code Coverage in CI](digging-deeper/ci/code-coverage-in-ci.md): a coverage comment on every pull request, a run summary and the full report as an artifact
+
+Start with [Code Coverage](digging-deeper/code-coverage/README.md).
 
 ## Versioning
 

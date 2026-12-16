@@ -79,6 +79,12 @@ When something failed or errored, **Run Failed (N)** sits next to **Run All** an
 
 Failures link to the failing file and line in your editor. See [Open In Editor](README.md#open-in-editor) for the editors you can choose.
 
+## Code Coverage
+
+When [code coverage](../code-coverage/README.md) is on (BoxLang only), every HTML reporter shows a coverage card above the results: a coverage ring, threshold chips, the report files, your best and worst covered files and a link to the Code Coverage Browser. To publish the same numbers from your pipeline, see [Code Coverage in CI](../ci/code-coverage-in-ci.md).
+
+![The coverage card in the HTML reporter](../../.gitbook/assets/code-coverage-results-card.png)
+
 ## Light And Dark
 
 Use the switch in the header to pick **light**, **dark** or **system**. The choice is remembered in your browser and applied before the page paints, so there is no flash of the wrong theme.

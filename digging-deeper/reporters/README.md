@@ -159,6 +159,12 @@ Specs can [attach files](../../browser-testing/attachments.md), such as screensh
 
 See [Attachments in Reports](../../browser-testing/attachments.md#attachments-in-reports) for an example of the JUnit output.
 
+## Coverage Card
+
+When [code coverage](../code-coverage/README.md) is on (BoxLang only), the HTML reporters show a coverage card above the results: a coverage ring, threshold chips, the report files, your best and worst covered files and a link to the Code Coverage Browser.
+
+![The coverage card in the HTML reporter](../../.gitbook/assets/code-coverage-results-card.png)
+
 ## Run All and Run Failed
 
 The `Simple`, `Min`, `Dot` and `Doc` reports have a **Run All** button. When something failed or errored, a **Run Failed (N)** button sits next to it and reruns only those specs.
