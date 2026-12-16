@@ -193,6 +193,32 @@ Identify slow specs and surface them at the end of the run:
 
 ---
 
+## Code Coverage
+
+On BoxLang the runner can report which lines of your code your tests ran. Start the run with the code profiler on, or nothing is captured:
+
+```bash
+BOXLANG_CODEPROFILERENABLED=true ./run --coverage \
+    --coverage-cobertura-path=$PWD/tests/results/coverage/cobertura.xml \
+    --coverage-lcov-path=$PWD/tests/results/coverage/lcov.info \
+    --coverage-browser-dir=$PWD/tests/results/coverage/browser
+```
+
+| Option | Description | Default |
+|--------|-------------|---------|
+| `--coverage` | Enable code coverage. | `false` |
+| `--coverage-path` | The folder to capture coverage for. | project root |
+| `--coverage-whitelist` | Globs, relative to the coverage path, to include. | all |
+| `--coverage-blacklist` | Globs, relative to the coverage path, to exclude. | none |
+| `--coverage-browser-dir` | Folder for the Code Coverage Browser. It is wiped on every run. | none |
+| `--coverage-sonarqube-path` | File for the SonarQube XML. | none |
+| `--coverage-cobertura-path` | File for the Cobertura XML. | none |
+| `--coverage-lcov-path` | File for the LCOV file. | none |
+
+Use absolute paths for the output options. The console reporter prints the total at the end. See [Code Coverage](../../digging-deeper/code-coverage/README.md) for the browser and the [export formats](../../digging-deeper/code-coverage/README.md#export-formats), and [Code Coverage in CI](../../digging-deeper/ci/code-coverage-in-ci.md) to publish them from your pipeline.
+
+---
+
 ## Retries, Failed Specs and Web Servers
 
 <figure><img src="../../.gitbook/assets/testbox-web-server.gif" alt="The BoxLang runner starting a MiniServer, running a browser spec and stopping the server"><figcaption><p>The BoxLang runner starting and stopping your web server</p></figcaption></figure>

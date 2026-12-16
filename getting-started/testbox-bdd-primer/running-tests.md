@@ -62,4 +62,4 @@ http://localhost{port}/tests/specs/MySpec.cfc
 
 TestBox ships with a test browser that is highly configurable to whatever URL-accessible path you want. It will then show you a test browser where you can navigate and execute not only individual tests but also directory suites.
 
-![](https://raw.githubusercontent.com/ortus-docs/testbox-docs/master/.gitbook/assets/testbox-browser.png)
+![The TestBox Test Browser](../../.gitbook/assets/image%20(5).png)

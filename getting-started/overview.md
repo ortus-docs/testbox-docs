@@ -198,6 +198,10 @@ TestBox can produce many different types of reports for your test executions:
 * DOC
 * Your own
 
+### Code Coverage
+
+On BoxLang, TestBox can also report which lines of your code your tests ran, with a coverage browser and Cobertura, LCOV and SonarQube exports for your CI. See [Code Coverage](../digging-deeper/code-coverage/README.md) and [Code Coverage in CI](../digging-deeper/ci/code-coverage-in-ci.md).
+
 Here is a few samples:
 
 {% tabs %}
