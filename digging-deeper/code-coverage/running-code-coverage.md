@@ -7,59 +7,84 @@ metaLinks:
 
 # Running Code Coverage
 
-In order to use TestBox Code Coverage, you will need TestBox 3.x or higher installed, a licensed installation of [FusionReactor](https://www.fusion-reactor.com/) and a working test suite. You may have some or all of these already so skip the sections that don't apply to you.
+{% hint style="info" %}
+Code coverage requires BoxLang. On CFML engines the coverage settings are ignored and no coverage report is produced.
+{% endhint %}
 
-## Fusion Reactor
+You need three things: TestBox 7.3 or higher, BoxLang, and the BoxLang code profiler turned on.
 
-If you don't have FusionReactor installed, you can do so very easily in CommandBox like so:
+## 1. Turn On The Code Profiler
 
-```bash
-install commandbox-fusionreactor
-fr register <Your license key here>
-```
-
-That's it! All servers you start now will have FusionReactor configured. You can open FusionReactor's web console via the menu item in your server's tray icon. Note, the FusionReactor web admin is not required to get TestBox code coverage.
-
-If you are not using CommandBox for your server, follow the [installation instructions](https://www.fusion-reactor.com/manually-installing-fusionreactor/) on FusionReactor's website. If you need a license key, please [contact FusionReactor](https://www.fusion-reactor.com/download/) to acquire one. Note they have a 2 week trial you can use.
-
-## TestBox 3.x+
-
-To get the latest version of TestBox into a new project, you can install it via CommandBox like so:
+The profiler is off by default because it adds overhead. Turn it on with an environment variable, or in `boxlang.json`, and **restart BoxLang**:
 
 ```bash
-install testbox --saveDev
+export BOXLANG_CODEPROFILERENABLED=true
 ```
 
-The `--saveDev` flag will store TestBox as a development dependency.
+```json
+{
+    "codeProfilerEnabled": true
+}
+```
 
-To update a previous installation of TestBox 2.x to the latest, you will need to explicitly ask for 3.x. Please note 3.x may have some breaking changes from 2.x and support different CF engines, so please review the [release notes](/broken/pages/-LY2GS5RSsDY_0JE63YX) first.
+{% hint style="warning" %}
+If TestBox runs with coverage enabled but the profiler is off, nothing fails and no coverage section appears. If you turned the profiler on after your code was compiled, clear the compiled class cache once so the code is recompiled with profiling: `systemCacheClear( "classfiles" )` and `systemCacheClear( "page" )`.
+{% endhint %}
+
+## 2. Enable Coverage
+
+Coverage is opt-in. Pick the runner you use.
+
+### The CLI Runner
+
+Pass `--coverage` to `./run`. **Changed in TestBox 7.3:** the BoxLang CLI runner supports coverage.
 
 ```bash
-install testbox@3
+BOXLANG_CODEPROFILERENABLED=true ./testbox/bin/run \
+    --directory=tests.specs \
+    --coverage \
+    --coverage-path=./src \
+    --coverage-browser-dir=./tests/results/coverage/browser \
+    --coverage-cobertura-path=./tests/results/coverage/cobertura.xml \
+    --coverage-lcov-path=./tests/results/coverage/lcov.info
 ```
 
-## Test Suite
+The coverage percentage prints at the end of the run. See [Configuring Code Coverage](configuring-code-coverage.md) for every flag.
 
-If you don't have test suite yet, let's install a ColdBox sample app to play with. TestBox does not require ColdBox to work, but the mechanics of the test runner itself are identical so this is the easiest way to get one running. Run these CommandBox commands in an empty directory.
+### The Web Runner
 
-```bash
-coldbox create app
-server start
+Open your `/tests/runner.bxm` and default `coverageEnabled` to `true`, or pass `?coverageEnabled=true` on the URL:
+
+```markup
+<bx:param name="url.coverageEnabled" default="true" type="boolean">
 ```
 
-Inside your directory will be a folder called `/tests` which has our test runner `/tests/runner.cfm`. Code coverage is opt-in, so you will need to open your `runner.cfm` and default code coverage enabled to true.
+Then run the suite from the browser, or with `testbox run` in CommandBox.
+
+### Programmatically
+
+Pass the `coverage` options when you create TestBox:
+
+```java
+testbox = new testbox.system.TestBox(
+    directory = "tests.specs",
+    options   = {
+        coverage : {
+            enabled       : true,
+            pathToCapture : expandPath( "/src" )
+        }
+    }
+)
+```
+
+## 3. Read The Results
+
+In the output of your reporter you will see the percentage of executable lines that ran:
 
 ```
-<!--- Code Coverage requires FusionReactor --->
-<cfparam name="url.coverageEnabled"    default="true">
+[Total Coverage: 73.3%]
 ```
 
-## Run your Test Suite
+Only executable lines count. Comments, whitespace and markup are not part of the total, and a file with no executable code reports 100%.
 
-All you need to do now is run your test suite. You can do so by hitting `/tests/runner.cfm` in the URL of your browser, or use the `testbox run` command in CommandBox.
-
-You don't need to configure anything for code coverage to work. TestBox will auto-detect if FusionReactor is installed on your server and will generate the code coverage results for you. In the output of your test reporter, you will see a percentage to represents the number of lines of code (LOC) which were executed divided by the total number of lines of code. Note, code coverage only counts executable lines of code against you, so comments, whitespace, or HTML do not count as an executable LOC.
-
-Keep reading in the next section to find out how to configure the details of code coverage to only look at the files you want and also how to generate the Code Coverage Browser.
-
-![](../../.gitbook/assets/testbox-codecoverage-overview.png)
+Add a [coverage browser](configuring-code-coverage.md#coveragebrowseroutputdir) to see exactly which lines ran, and the [Cobertura, LCOV or SonarQube](configuring-code-coverage.md#coverage-report-files) files to feed your CI.

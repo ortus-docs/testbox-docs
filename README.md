@@ -200,7 +200,7 @@ Here is a simple listing of features TestBox brings to the table:
 * Test skipping
 * Test labels and tagging
 * Testing debug output stream
-* Code Coverage via [FusionReactor](https://fusion-reactor.com/)
+* Code Coverage on BoxLang with the built-in code profiler
 * Much more!
 
 ## Versioning

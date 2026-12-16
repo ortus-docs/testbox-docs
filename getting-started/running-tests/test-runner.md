@@ -32,13 +32,15 @@ You can open that file and customize it as you see fit.  Here is an example of s
 <bx:param name="url.editor" 			  default="vscode">
 <bx:param name="url.bundlesPattern" 	 default="*Spec*.cfc|*Test*.cfc|*Spec*.bx|*Test*.bx">
 
-<!--- Code Coverage requires FusionReactor --->
+<!--- Code Coverage requires BoxLang with the code profiler enabled --->
 <bx:param name="url.coverageEnabled"			default="false">
 <bx:param name="url.coveragePathToCapture"		default="#expandPath( '/root' )#">
 <bx:param name="url.coverageWhitelist"			  default="">
 <bx:param name="url.coverageBlacklist"			  default="/testbox,/coldbox,/tests,/modules,Application.cfc,/index.cfm,Application.bx,/index.bxm">
 <!---<bx:param name="url.coverageBrowserOutputDir"		default="#expandPath( '/tests/results/coverageReport' )#">--->
 <!---<bx:param name="url.coverageSonarQubeXMLOutputPath"	default="#expandPath( '/tests/results/SonarQubeCoverage.xml' )#">--->
+<!---<bx:param name="url.coverageCoberturaXMLOutputPath"	default="#expandPath( '/tests/results/coverage/cobertura.xml' )#">--->
+<!---<bx:param name="url.coverageLcovOutputPath"			default="#expandPath( '/tests/results/coverage/lcov.info' )#">--->
 <!--- Enable batched code coverage reporter, useful for large test bundles which require spreading over multiple testbox run commands. --->
 <!--- <bx:param name="url.isBatched"						default="false"> --->
 

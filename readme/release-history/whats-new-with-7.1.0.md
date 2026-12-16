@@ -565,7 +565,7 @@ mock.charge( { currency : "USD", amount : 100 } );
 
 The `coverageEnabled` URL parameter in the CFML test runner now defaults to `false` instead of `true`.
 
-Code coverage requires [FusionReactor](https://www.fusion-reactor.com/), so defaulting it on meant every plain runner hit paid for a feature most runs did not want. If you rely on coverage, enable it explicitly:
+Defaulting coverage on meant every plain runner hit paid for a feature most runs did not want. If you rely on coverage, enable it explicitly:
 
 ```
 /tests/runner.cfm?coverageEnabled=true

@@ -25,6 +25,10 @@ TestBox can integrate with all major CI servers as all you need to do is be able
 * Develop in an Agile/Scrum fashion with continuous improvement
 * Much More...
 
+## Code Coverage
+
+CI is the best place to track how much of your code your tests run. See [Code Coverage in CI](code-coverage-in-ci.md) to publish coverage reports and show the percentage on every pull request.
+
 ## CI Servers
 
 Here is a listing of some of the major CI servers:

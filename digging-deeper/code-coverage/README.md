@@ -19,9 +19,27 @@ TestBox supports code coverage statistics out-of-the box with no changes to your
 
 ![](../../.gitbook/assets/testbox-codecoverage-overview.png)
 
+![The Code Coverage Browser lists every tracked file with its coverage](../../.gitbook/assets/code-coverage-browser.png)
+
 ## Requirements
 
-* TestBox 3.x+
-* [FusionReactor ](https://www.fusion-reactor.com/)7+ (separate license required)
+{% hint style="info" %}
+Code coverage requires BoxLang with its built-in code profiler enabled. On CFML engines (Lucee and Adobe ColdFusion) the coverage settings are ignored: tests run as usual, and no coverage report is produced.
+{% endhint %}
 
-Please note that **FusionReactor** is a separate product not made by Ortus, but by **Intergral GmbH**.  FusionReactor is a performance monitoring tool for Java-based servers and you will need to purchase a license to use it.  We understand you may wish to use code coverage for free, but this feature would not have been possible without the line performance tracking feature of FusionReactor that allows us to match your Java bytecode to the actual code lines of your CFML.  For personal use, there is a reasonably-priced [Developer Edition](https://www.fusion-reactor.com/fusionreactor-developer-version/).  Please reach out to [FusionReactor's sales team](https://www.fusion-reactor.com/contact-us/) if you have any questions.
+* TestBox 7.3+
+* BoxLang 1.x with the code profiler turned on (`BOXLANG_CODEPROFILERENABLED=true`)
+
+There is nothing else to install and no license to buy. BoxLang's profiler counts how many times each line of your code runs, and TestBox turns those counts into reports.
+
+## What You Get
+
+* A coverage percentage in the console, text, mintext, CodexWiki and HTML reports.
+* The **Code Coverage Browser**, a static HTML site that shows every tracked file and which lines ran.
+* **Cobertura XML**, **LCOV** and **SonarQube** files for CI tools and code quality services.
+
+![Every line is marked as covered or not covered](../../.gitbook/assets/code-coverage-file.png)
+
+![Browsing a coverage report](../../.gitbook/assets/code-coverage-demo.gif)
+
+Ready to try it? Start with [Running Code Coverage](running-code-coverage.md), then see [Code Coverage in CI](../ci/code-coverage-in-ci.md) to publish the reports from your pipeline.
